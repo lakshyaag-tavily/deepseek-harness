@@ -2993,6 +2993,32 @@ export interface Config {
 
 来源：[`packages/web/web-search-perplexity/src/index.ts:32`](../packages/web/web-search-perplexity/src/index.ts)
 
+<a id="deepseek-aidsh-web-search-tavily"></a>
+
+## `@deepseek-ai/dsh-web-search-tavily`
+
+需要：`web`
+
+```ts config-catalog
+/** Plugin config (all optional — `apply` fills env-var and constant defaults). */
+export interface Config {
+  /** Tavily API key. Falls back to `$TAVILY_API_KEY`. Empty → providers unavailable. */
+  apiKey?: string
+  /** Endpoint base; `/search` or `/extract` is appended. Defaults to the public API. */
+  baseURL?: string
+  /** Retrieval depth sent as Tavily's `search_depth`. Defaults to `basic`. */
+  searchDepth?: 'ultra-fast' | 'fast' | 'basic' | 'advanced'
+  /** Default result count when a request carries no `maxResults`. Omitted = none. */
+  numResults?: number
+  /** Retrieval depth sent as Tavily's `extract_depth`. Defaults to `basic`. */
+  extractDepth?: 'basic' | 'advanced'
+  /** Cap on mapped extract `raw_content`. Defaults to 100000. */
+  maxBodyChars?: number
+}
+```
+
+来源：[`packages/web/web-search-tavily/src/index.ts:48`](../packages/web/web-search-tavily/src/index.ts)
+
 <a id="deepseek-aidsh-workflow-worker-thread"></a>
 
 ## `@deepseek-ai/dsh-workflow-worker-thread`
